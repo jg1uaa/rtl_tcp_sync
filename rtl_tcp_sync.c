@@ -128,7 +128,7 @@ static int do_set_center_freq(uint32_t par)
 	int r;
 
 	if ((r = rtlsdr_set_center_freq(rtl_dev, frequency = par)) < 0)
-		fprintf(stderr, "set_center_freq %d\n", r);
+		fprintf(stderr, "rtlsdr_set_center_freq %d\n", r);
 	return r;
 }
 
@@ -137,7 +137,7 @@ static int do_set_sample_rate(uint32_t par)
 	int r;
 
 	if ((r = rtlsdr_set_sample_rate(rtl_dev, sample_rate = par)) < 0)
-		fprintf(stderr, "set_sample_rate %d\n", r);
+		fprintf(stderr, "rtlsdr_set_sample_rate %d\n", r);
 	return r;
 }
 
@@ -146,7 +146,7 @@ static int do_set_gain_mode(uint32_t par)
 	int r;
 
 	if ((r = rtlsdr_set_tuner_gain_mode(rtl_dev, par)) < 0)
-		fprintf(stderr, "set_tuner_gain_mode %d\n", r);
+		fprintf(stderr, "rtlsdr_set_tuner_gain_mode %d\n", r);
 	return r;
 }
 
@@ -155,7 +155,7 @@ static int do_set_tuner_gain(uint32_t par)
 	int r;
 
 	if ((r  = rtlsdr_set_tuner_gain(rtl_dev, gain = par)) < 0)
-		fprintf(stderr, "set_tuner_gain %d\n", r);
+		fprintf(stderr, "rtlsdr_set_tuner_gain %d\n", r);
 	return r;
 }
 
@@ -164,7 +164,7 @@ static int do_freq_correction(uint32_t par)
 	int r;
 
 	if ((r = rtlsdr_set_freq_correction(rtl_dev, par)) < 0)
-		fprintf(stderr, "set_freq_correction %d\n", r);
+		fprintf(stderr, "rtlsdr_set_freq_correction %d\n", r);
 	return r;
 }
 
@@ -175,7 +175,7 @@ static int do_if_gain(uint32_t par)
 	uint16_t if_gain = par & 0xffff;
 
 	if ((r= rtlsdr_set_tuner_if_gain(rtl_dev, if_stage, if_gain)) < 0)
-		fprintf(stderr, "set_tuner_if_gain %d\n", r);
+		fprintf(stderr, "rtlsdr_set_tuner_if_gain %d\n", r);
 	return r;
 }
 
@@ -184,7 +184,7 @@ static int do_testmode(uint32_t par)
 	int r;
 
 	if ((r = rtlsdr_set_testmode(rtl_dev, par)) < 0)
-		fprintf(stderr, "set_testmode %d\n", r);
+		fprintf(stderr, "rtlsdr_set_testmode %d\n", r);
 	return r;
 }
 
@@ -193,7 +193,7 @@ static int do_agc_mode(uint32_t par)
 	int r;
 
 	if ((r = rtlsdr_set_agc_mode(rtl_dev, par)) < 0)
-		fprintf(stderr, "set_agc_mode %d\n", r);
+		fprintf(stderr, "rtlsdr_set_agc_mode %d\n", r);
 	return r;
 }
 
@@ -203,7 +203,7 @@ static int do_set_direct_sampling(uint32_t par)
 
 	if ((r = rtlsdr_set_direct_sampling(rtl_dev,
 					    direct_sampling = par)) < 0)
-		fprintf(stderr, "set_direct_sampling %d\n", r);
+		fprintf(stderr, "rtlsdr_set_direct_sampling %d\n", r);
 	return r;
 }
 
@@ -212,7 +212,7 @@ static int do_offset_tuning(uint32_t par)
 	int r;
 
 	if ((r = rtlsdr_set_offset_tuning(rtl_dev, par)) < 0)
-		fprintf(stderr, "set_offset_tuning %d\n", r);
+		fprintf(stderr, "rtlsdr_set_offset_tuning %d\n", r);
 	return r;
 }
 
@@ -221,7 +221,7 @@ static int do_rtl_xtal_freq(uint32_t par)
 	int r;
 
 	if ((r = rtlsdr_set_xtal_freq(rtl_dev, par, 0)) < 0)
-		fprintf(stderr, "set_xtal_freq (rtl) %d\n", r);
+		fprintf(stderr, "rtlsdr_set_xtal_freq (rtl) %d\n", r);
 	return r;
 }
 
@@ -230,7 +230,7 @@ static int do_tuner_xtal_freq(uint32_t par)
 	int r;
 
 	if ((r = rtlsdr_set_xtal_freq(rtl_dev, 0, par)) < 0)
-		fprintf(stderr, "set_xtal_freq (tuner) %d\n", r);
+		fprintf(stderr, "rtlsdr_set_xtal_freq (tuner) %d\n", r);
 	return r;
 }
 
@@ -245,9 +245,9 @@ static int do_set_gain_by_index(uint32_t par)
 
 	if ((gains = calloc(count, sizeof(*gains))) != NULL) {
 		if ((r = rtlsdr_get_tuner_gains(rtl_dev, gains)) < 0)
-			fprintf(stderr, "get_tuner_gains %d\n", r);
+			fprintf(stderr, "rtlsdr_get_tuner_gains %d\n", r);
 		if ((r = rtlsdr_set_tuner_gain(rtl_dev, gains[par])) < 0)
-			fprintf(stderr, "set_tuner_gain %d\n", r);
+			fprintf(stderr, "rtlsdr_set_tuner_gain %d\n", r);
 		free(gains);
 	}
 
@@ -259,7 +259,7 @@ static int do_set_bias_tee(uint32_t par)
 	int r;
 
 	if ((r = rtlsdr_set_bias_tee(rtl_dev, enable_biastee = par)) < 0)
-		fprintf(stderr, "set_bias_tee %d\n", r);
+		fprintf(stderr, "rtlsdr_set_bias_tee %d\n", r);
 	return r;
 }
 
@@ -294,12 +294,12 @@ static int do_receive(void)
 
 	
 	if ((r = rtlsdr_read_sync(rtl_dev, rxbuffer, rxbuffer_size, &n)) < 0) {
-		fprintf(stderr, "read_sync %d\n", r);
+		fprintf(stderr, "rtlsdr_read_sync %d\n", r);
 		return -1;
 	}
 
 	if (n < rxbuffer_size) {
-		fprintf(stderr, "read_sync short read (%d/%d)\n",
+		fprintf(stderr, "rtlsdr_read_sync short read (%d/%d)\n",
 			n, rxbuffer_size);
 		memset(rxbuffer + n, 0x80, rxbuffer_size - n);
 	}
@@ -320,7 +320,7 @@ static void *receiver_thread(__attribute__((unused)) void *arg)
 
 	/* Reset endpoint before we start reading from it (mandatory) */
 	if ((r = rtlsdr_reset_buffer(rtl_dev)) < 0)
-		fprintf(stderr, "reset_buffer %d\n", r);
+		fprintf(stderr, "rtlsdr_reset_buffer %d\n", r);
 
 	while (1) {
 		pthread_mutex_lock(&mutex);
@@ -469,11 +469,11 @@ static int setup_device(int index)
 	if ((r = rtlsdr_get_tuner_type(rtl_dev)) >= 0)
 		dongle_info.type = htonl(r);
 	else
-		fprintf(stderr, "get_tuner_type %d\n", r);
+		fprintf(stderr, "rtlsdr_get_tuner_type %d\n", r);
 	if ((r = rtlsdr_get_tuner_gains(rtl_dev, NULL)) >= 0)
 		dongle_info.gain_count = htonl(r);
 	else
-		fprintf(stderr, "get_tuner_gains %d\n", r);
+		fprintf(stderr, "rtlsdr_get_tuner_gains %d\n", r);
 
 	return 0;
 }
