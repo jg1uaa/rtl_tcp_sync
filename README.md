@@ -5,7 +5,7 @@
 
 A modified version of rtl-tcp using rtlsdr_read_sync()
 
-The original rtl-tcp uses rtlsdr_read_*async*(). Due to limitationss in OpenBSD's libusb implementation, the original version does work correctly on that platform. Therefore, this version has been rewritten with rtlsdr_read_*sync*().
+The original rtl-tcp uses rtlsdr_read_*async*(). Due to limitations in OpenBSD's libusb implementation, the original version does work correctly on that platform. Therefore, this version has been rewritten with rtlsdr_read_*sync*().
 
 ## Differences from the original rtl-tcp
 
