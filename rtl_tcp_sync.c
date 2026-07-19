@@ -292,7 +292,6 @@ static int do_receive(void)
 {
 	int r, n;
 
-	
 	if ((r = rtlsdr_read_sync(rtl_dev, rxbuffer, rxbuffer_size, &n)) < 0) {
 		fprintf(stderr, "rtlsdr_read_sync %d\n", r);
 		return -1;
