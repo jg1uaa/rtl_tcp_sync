@@ -669,7 +669,7 @@ static void usage(void)
 	printf("	[-g gain (default: 0 for auto)]\n");
 	printf("	[-s samplerate in Hz (default: %d Hz)]\n",
 	       DEFAULT_SAMPLE_RATE);
-	printf("	[-b size of buffers (default: %d kB)]\n",
+	printf("	[-b size of buffer (default: %d kB)]\n",
 	       DEFAULT_BUFFER_SIZE / 1024);
 	printf("	[-d device index or serial (default: 0)]\n");
 	printf("	[-P ppm_error (default: 0)]\n");
