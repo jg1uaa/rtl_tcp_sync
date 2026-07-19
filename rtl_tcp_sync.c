@@ -538,7 +538,7 @@ static int open_tcp_server(void)
 	struct addrinfo *res, *res0;
 	struct sockaddr_storage ss;
 	socklen_t ss_len;
-	char rhostinfo[NI_MAXHOST], rportinfo[NI_MAXSERV];
+	char hostinfo[NI_MAXHOST], portinfo[NI_MAXSERV];
 
 	if ((res0 = acquire_address_info()) == NULL)
 		goto fin0;
@@ -555,6 +555,15 @@ static int open_tcp_server(void)
 		    bind(s, res->ai_addr, res->ai_addrlen) >= 0 &&
 		    listen(s, 1) >= 0 && !set_nonblock(s, true)) {
 			sock[numsock++] = s;
+
+			hostinfo[0] = portinfo[0] = '\0';
+			getnameinfo((struct sockaddr *)res->ai_addr,
+				    res->ai_addrlen,
+				    hostinfo, sizeof(hostinfo),
+				    portinfo, sizeof(portinfo),
+				    NI_NUMERICHOST | NI_NUMERICSERV);
+			printf("listening... %s %s\n",
+			       hostinfo, portinfo);
 			continue;
 		}
 
@@ -576,10 +585,12 @@ static int open_tcp_server(void)
 			break;
 		}
 
+		hostinfo[0] = portinfo[0] = '\0';
 		getnameinfo((struct sockaddr *)&ss, ss_len,
-			    rhostinfo, NI_MAXHOST,
-			    rportinfo, NI_MAXSERV, NI_NUMERICSERV);
-		printf("client accepted! %s %s\n", rhostinfo, rportinfo);
+			    hostinfo, sizeof(hostinfo),
+			    portinfo, sizeof(portinfo),
+			    NI_NUMERICHOST | NI_NUMERICSERV);
+		printf("client accepted! %s %s\n", hostinfo, portinfo);
 		break;
 	}
 
@@ -645,8 +656,6 @@ static void do_main(void)
 	setup_device(device_index);
 	pthread_mutex_init(&mutex, NULL);
 	pthread_cond_init(&cond, NULL);
-
-	printf("listening...\n");
 
 	while (1) {
 		sockfd = open_tcp_server();
