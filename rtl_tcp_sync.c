@@ -739,7 +739,7 @@ int main(int argc, char *argv[])
 			sample_rate = (uint32_t)atofs(optarg);
 			break;
 		case 'a':
-			addr = optarg;
+			if (strlen(optarg)) addr = optarg;
 			break;
 		case 'p':
 			port = atoi(optarg);
