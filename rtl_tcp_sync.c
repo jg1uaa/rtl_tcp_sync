@@ -69,37 +69,37 @@ struct rtltcp_def {
 	int (*func)(uint32_t);
 };
 
-static int do_set_center_freq(uint32_t);
-static int do_set_sample_rate(uint32_t);
-static int do_set_gain_mode(uint32_t);
-static int do_set_tuner_gain(uint32_t);
-static int do_freq_correction(uint32_t);
-static int do_if_gain(uint32_t);
-static int do_testmode(uint32_t);
-static int do_agc_mode(uint32_t);
-static int do_set_direct_sampling(uint32_t);
-static int do_offset_tuning(uint32_t);
-static int do_rtl_xtal_freq(uint32_t);
-static int do_tuner_xtal_freq(uint32_t);
-static int do_set_gain_by_index(uint32_t);
-static int do_set_bias_tee(uint32_t);
+static int set_center_freq(uint32_t);
+static int set_sample_rate(uint32_t);
+static int set_gain_mode(uint32_t);
+static int set_tuner_gain(uint32_t);
+static int set_freq_correction(uint32_t);
+static int set_if_gain(uint32_t);
+static int set_testmode(uint32_t);
+static int set_agc_mode(uint32_t);
+static int set_direct_sampling(uint32_t);
+static int set_offset_tuning(uint32_t);
+static int set_rtl_xtal_freq(uint32_t);
+static int set_tuner_xtal_freq(uint32_t);
+static int set_gain_by_index(uint32_t);
+static int set_bias_tee(uint32_t);
 
 struct rtltcp_def cmd_def[] = {
 	[CMD_NONE] = {"none", NULL},
-	[CMD_SET_CENTER_FREQ] = {"set freq", do_set_center_freq},
-	[CMD_SET_SAMPLE_RATE] = {"set sample rate", do_set_sample_rate},
-	[CMD_SET_TUNER_GAIN_MODE] = {"set gain mode", do_set_gain_mode},
-	[CMD_SET_TUNER_GAIN] = {"set gain", do_set_tuner_gain},
-	[CMD_SET_FREQ_CORRECTION] = {"set freq correction", do_freq_correction},
-	[CMD_SET_TUNER_IF_GAIN] = {"set if gain", do_if_gain},
-	[CMD_SET_TESTMODE] = {"set test mode", do_testmode},
-	[CMD_SET_AGC_MODE] = {"set agc mode", do_agc_mode},
-	[CMD_SET_DIRECT_SAMPLING] = {"set direct sampling", do_set_direct_sampling},
-	[CMD_SET_OFFSET_TUNING] = {"set offset tuning", do_offset_tuning},
-	[CMD_SET_RTL_XTAL_FREQ] = {"set rtl xtal", do_rtl_xtal_freq},
-	[CMD_SET_TUNER_XTAL_FREQ] = {"set tuner xtal", do_tuner_xtal_freq},
-	[CMD_SET_GAIN_BY_INDEX] = {"set tuner gain by index", do_set_gain_by_index},
-	[CMD_SET_BIAS_TEE] = {"set bias tee", do_set_bias_tee},
+	[CMD_SET_CENTER_FREQ] = {"set freq", set_center_freq},
+	[CMD_SET_SAMPLE_RATE] = {"set sample rate", set_sample_rate},
+	[CMD_SET_TUNER_GAIN_MODE] = {"set gain mode", set_gain_mode},
+	[CMD_SET_TUNER_GAIN] = {"set gain", set_tuner_gain},
+	[CMD_SET_FREQ_CORRECTION] = {"set freq correction", set_freq_correction},
+	[CMD_SET_TUNER_IF_GAIN] = {"set if gain", set_if_gain},
+	[CMD_SET_TESTMODE] = {"set test mode", set_testmode},
+	[CMD_SET_AGC_MODE] = {"set agc mode", set_agc_mode},
+	[CMD_SET_DIRECT_SAMPLING] = {"set direct sampling", set_direct_sampling},
+	[CMD_SET_OFFSET_TUNING] = {"set offset tuning", set_offset_tuning},
+	[CMD_SET_RTL_XTAL_FREQ] = {"set rtl xtal", set_rtl_xtal_freq},
+	[CMD_SET_TUNER_XTAL_FREQ] = {"set tuner xtal", set_tuner_xtal_freq},
+	[CMD_SET_GAIN_BY_INDEX] = {"set tuner gain by index", set_gain_by_index},
+	[CMD_SET_BIAS_TEE] = {"set bias tee", set_bias_tee},
 };
 
 static rtlsdr_dev_t *rtl_dev = NULL;
@@ -123,7 +123,7 @@ static uint32_t frequency = DEFAULT_FREQ;
 static int32_t gain = 0;
 static int32_t enable_biastee = 0;
 
-static int do_set_center_freq(uint32_t par)
+static int set_center_freq(uint32_t par)
 {
 	int r;
 
@@ -132,7 +132,7 @@ static int do_set_center_freq(uint32_t par)
 	return r;
 }
 
-static int do_set_sample_rate(uint32_t par)
+static int set_sample_rate(uint32_t par)
 {
 	int r;
 
@@ -141,7 +141,7 @@ static int do_set_sample_rate(uint32_t par)
 	return r;
 }
 
-static int do_set_gain_mode(uint32_t par)
+static int set_gain_mode(uint32_t par)
 {
 	int r;
 
@@ -150,7 +150,7 @@ static int do_set_gain_mode(uint32_t par)
 	return r;
 }
 
-static int do_set_tuner_gain(uint32_t par)
+static int set_tuner_gain(uint32_t par)
 {
 	int r;
 
@@ -159,7 +159,7 @@ static int do_set_tuner_gain(uint32_t par)
 	return r;
 }
 
-static int do_freq_correction(uint32_t par)
+static int set_freq_correction(uint32_t par)
 {
 	int r, n = (int)par;
 	bool ignore;
@@ -178,7 +178,7 @@ static int do_freq_correction(uint32_t par)
 	return ignore ? 0 : r;
 }
 
-static int do_if_gain(uint32_t par)
+static int set_if_gain(uint32_t par)
 {
 	int r;
 	uint16_t if_stage = par >> 16;
@@ -189,7 +189,7 @@ static int do_if_gain(uint32_t par)
 	return r;
 }
 
-static int do_testmode(uint32_t par)
+static int set_testmode(uint32_t par)
 {
 	int r;
 
@@ -198,7 +198,7 @@ static int do_testmode(uint32_t par)
 	return r;
 }
 
-static int do_agc_mode(uint32_t par)
+static int set_agc_mode(uint32_t par)
 {
 	int r;
 
@@ -207,7 +207,7 @@ static int do_agc_mode(uint32_t par)
 	return r;
 }
 
-static int do_set_direct_sampling(uint32_t par)
+static int set_direct_sampling(uint32_t par)
 {
 	int r;
 
@@ -217,7 +217,7 @@ static int do_set_direct_sampling(uint32_t par)
 	return r;
 }
 
-static int do_offset_tuning(uint32_t par)
+static int set_offset_tuning(uint32_t par)
 {
 	int r;
 
@@ -226,7 +226,7 @@ static int do_offset_tuning(uint32_t par)
 	return r;
 }
 
-static int do_rtl_xtal_freq(uint32_t par)
+static int set_rtl_xtal_freq(uint32_t par)
 {
 	int r;
 
@@ -235,7 +235,7 @@ static int do_rtl_xtal_freq(uint32_t par)
 	return r;
 }
 
-static int do_tuner_xtal_freq(uint32_t par)
+static int set_tuner_xtal_freq(uint32_t par)
 {
 	int r;
 
@@ -244,7 +244,7 @@ static int do_tuner_xtal_freq(uint32_t par)
 	return r;
 }
 
-static int do_set_gain_by_index(uint32_t par)
+static int set_gain_by_index(uint32_t par)
 {
 	int r = 0;
 	uint32_t count = ntohl(dongle_info.gain_count);
@@ -264,7 +264,7 @@ static int do_set_gain_by_index(uint32_t par)
 	return r;
 }
 
-static int do_set_bias_tee(uint32_t par)
+static int set_bias_tee(uint32_t par)
 {
 	int r;
 
@@ -445,24 +445,24 @@ static int setup_device(int index)
 		exit(1);
 	}
 		
-	do_set_direct_sampling(direct_sampling);
+	set_direct_sampling(direct_sampling);
 
-	if (ppm_error && do_freq_correction(ppm_error) >= 0)
+	if (ppm_error && set_freq_correction(ppm_error) >= 0)
 		fprintf(stderr, "Tuner error set to %i ppm.\n", ppm_error);
 
-	do_set_sample_rate(sample_rate);
-	do_set_center_freq(frequency);
+	set_sample_rate(sample_rate);
+	set_center_freq(frequency);
 
 	if (gain) {
-		do_set_gain_mode(1);
-		if (do_set_tuner_gain(gain) >= 0) {
+		set_gain_mode(1);
+		if (set_tuner_gain(gain) >= 0) {
 			fprintf(stderr, "Tuner gain set to %f dB.\n",
 				gain / 10.0);
 		}
 	} else
-		do_set_gain_mode(0);
+		set_gain_mode(0);
 			
-	do_set_bias_tee(enable_biastee);
+	set_bias_tee(enable_biastee);
 	if (enable_biastee)
 		fprintf(stderr, "activated bias-T on GPIO PIN 0\n");
 
