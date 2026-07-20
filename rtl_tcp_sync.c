@@ -164,11 +164,8 @@ static int set_freq_correction(uint32_t par)
 	int r, n = (int)par;
 	bool ignore;
 
-	/* get current setting */
-	r = rtlsdr_get_freq_correction(rtl_dev);
-
-	/* if same value, error -2 will occur -> ignore it */
-	ignore = (r == n);
+	/* if the same value, error -2 will occur -> ignore it */
+	ignore = (rtlsdr_get_freq_correction(rtl_dev) == n);
 
 	/* set new value */
 	if ((r = rtlsdr_set_freq_correction(rtl_dev, ppm_error = n)) < 0) {
