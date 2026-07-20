@@ -161,11 +161,21 @@ static int do_set_tuner_gain(uint32_t par)
 
 static int do_freq_correction(uint32_t par)
 {
-	int r;
+	int r, n = (int)par;
+	bool ignore;
 
-	if ((r = rtlsdr_set_freq_correction(rtl_dev, par)) < 0)
-		fprintf(stderr, "rtlsdr_set_freq_correction %d\n", r);
-	return r;
+	/* get current setting */
+	r = rtlsdr_get_freq_correction(rtl_dev);
+
+	/* if same value, error -2 will occur -> ignore it */
+	ignore = (r == n);
+
+	/* set new value */
+	if ((r = rtlsdr_set_freq_correction(rtl_dev, ppm_error = n)) < 0) {
+		fprintf(stderr, "rtlsdr_set_freq_correction %d %s\n",
+			r, ignore ? "(ignored)" : "");
+	}
+	return ignore ? 0 : r;
 }
 
 static int do_if_gain(uint32_t par)
@@ -437,15 +447,8 @@ static int setup_device(int index)
 		
 	do_set_direct_sampling(direct_sampling);
 
-	if (ppm_error) {
-		r = rtlsdr_set_freq_correction(rtl_dev, ppm_error);
-		if (r < 0)
-			fprintf(stderr, "rtlsdr_set_freq_correction %d\n", r);
-		else {
-			fprintf(stderr,
-				"Tuner error set to %i ppm.\n", ppm_error);
-		}
-	}
+	if (ppm_error && do_freq_correction(ppm_error) >= 0)
+		fprintf(stderr, "Tuner error set to %i ppm.\n", ppm_error);
 
 	do_set_sample_rate(sample_rate);
 	do_set_center_freq(frequency);
